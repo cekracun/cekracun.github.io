@@ -870,6 +870,13 @@
         stats[activeRef].clicks += 1;
         localStorage.setItem("cekracun_attr_v1", JSON.stringify(stats));
       } catch {}
+      if (window.goatcounter && typeof window.goatcounter.count === "function") {
+        window.goatcounter.count({
+          path: `click/shopee/${activeRef}`,
+          title: `Shopee Click (${activeRef})`,
+          event: true,
+        });
+      }
     });
 
     window.__cekracunStats = () => {
