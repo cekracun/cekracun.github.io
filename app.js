@@ -599,7 +599,7 @@
   function setGuess(val) {
     const clean = Math.max(1000, Math.min(2000000, Number(val) || 1000));
     gameGuessInput.value = clean;
-    gameGuessRange.value = Math.min(300000, clean);
+    gameGuessRange.value = Math.min(350000, clean);
   }
 
   gameGuessInput.addEventListener("change", (e) => setGuess(e.target.value));
