@@ -68,7 +68,7 @@
   // MODE 01: BUDGET SETUP SIMULATOR
   // =========================================================
   const simState = {
-    budget: 150000,
+    budget: 500000,
     cat: "all",
     maxItemPrice: 0,
     minItemPrice: 0,
@@ -296,7 +296,7 @@
   }
 
   function setBudget(val, keepTheme = false) {
-    const clean = Math.max(15000, Math.min(2000000, Number(val) || 150000));
+    const clean = Math.max(15000, Math.min(2000000, Number(val) || 500000));
     simState.budget = clean;
     if (!keepTheme) {
       simState.maxItemPrice = 0;
@@ -306,7 +306,7 @@
       syncThemePills();
     }
     simBudgetInput.value = clean;
-    simBudgetRange.value = Math.min(1000000, clean);
+    simBudgetRange.value = Math.min(2000000, clean);
     simPresetBtns.forEach((b) => {
       b.classList.toggle("is-selected", Number(b.dataset.budget) === clean);
     });
@@ -501,7 +501,7 @@
     // Footer URL
     ctx.fillStyle = "#3F3E38";
     ctx.font = "700 24px 'JetBrains Mono', monospace";
-    ctx.fillText("cekracun.github.io  ·  923 Produk Shopee Terverifikasi", W / 2, ry + rh - 44);
+    ctx.fillText("cekracun.github.io  ·  847 Produk Shopee Terverifikasi", W / 2, ry + rh - 44);
     return canvas;
   }
 
