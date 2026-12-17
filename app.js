@@ -589,7 +589,7 @@
     gameSoldEl.textContent = item.st ? `Terjual ${item.st}` : "Barang terkurasi";
     gameTitleEl.textContent = item.t;
 
-    const defaultGuess = 35000;
+    const defaultGuess = 100000;
     gameGuessInput.value = defaultGuess;
     gameGuessRange.value = defaultGuess;
     gameGuessControls.hidden = false;
