@@ -102,11 +102,18 @@
   const receiptCopyBtn = document.getElementById("receipt-copy-btn");
   const receiptCloseBtn = document.getElementById("receipt-close-btn");
 
+  const HERO_15_IDS = new Set([
+    "28407933654", "25587170791", "53309338886", "29839155294", "27982687542",
+    "29503245178", "12211519540", "49356539450", "51850367200", "25791298577",
+    "8239816130", "28055011368", "4478586773", "20977259245", "4241337685",
+  ]);
+
   function itemQualityScore(item) {
     const soldBoost = Math.log10(Math.max(item.s, 10) + 1);
     const ratingBoost = item.r ? item.r : 4.5;
     let score = ratingBoost * 1.4 + soldBoost + Math.random() * 1.8;
-    // v1.7 High-Payout Daily & Life-Hack Winners
+    // v1.8 Hero 15 Shopee Mall Impulse Boost + High-Payout Daily Winners
+    if (HERO_15_IDS.has(String(item.id))) score += 8;
     if (item.s >= 5000) score += 6;
     if (item.r && item.r >= 4.8) score += 4;
     if (item.p >= 70000 && item.p <= 350000) score += 4;
@@ -135,7 +142,13 @@
         (simState.minSold <= 0 || x.s >= simState.minSold)
     );
     const mallPool = basePool.filter((x) => x.m === 1);
-    const pool = simState.activeTheme === "mall50" && mallPool.length >= 3 ? mallPool : basePool;
+    const heroPool = basePool.filter((x) => HERO_15_IDS.has(String(x.id)));
+    const pool =
+      simState.activeTheme === "hero15" && heroPool.length >= 2
+        ? heroPool
+        : (simState.activeTheme === "mall300" || simState.activeTheme === "mall50") && mallPool.length >= 3
+        ? mallPool
+        : basePool;
 
     const ranked = pool
       .map((item) => ({ item, score: itemQualityScore(item) }))
