@@ -703,7 +703,11 @@
     } else if (catState.sort === "price-desc") {
       list = [...list].sort((a, b) => b.p - a.p);
     } else if (catState.sort === "rating") {
-      list = [...list].sort((a, b) => (b.r || 0) - (a.r || 0) || b.s - a.s);
+      // Rating 5,0 hampir semua dari item sold<500; item terbukti (sold>=500) dulu.
+      list = [...list].sort(
+        (a, b) =>
+          (b.s >= 500) - (a.s >= 500) || (b.r || 0) - (a.r || 0) || b.s - a.s
+      );
     } else {
       list = [...list].sort((a, b) => b.s - a.s);
     }
